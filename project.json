@@ -1,23 +1,27 @@
 {
-  "track": "REPLACE: product or data",
+  "track": "product",
   "teardown": "phone",
   "dataSource": {
-    "kind": "REPLACE: live, api, kaggle or synthetic",
+    "kind": "synthetic",
     "urls": [],
-    "why": ""
+    "why": "Porter's slot, driver and check-in data is not public. 12,000 synthetic bookings in 4 of Porter's listed cities, with no-show and check-in rates set as stated assumptions."
   },
-  "title": "REPLACE: the outcome, not the tool",
-  "summary": "REPLACE: 2–3 sentences: the problem, what was built, the headline result",
-  "pitch": "REPLACE: one or two lines for the LinkedIn message, 40 words max",
-  "headlineMetric": "REPLACE: the one number, e.g. median refund wait 3.1 → 1.4 days",
+  "title": "Backup driver before the moving day breaks",
+  "summary": "A Packers & Movers driver who goes quiet strands a packed household for hours. Driver check-ins at T-12h and T-2h, with a backup search started at a missed check-in, lift on-time starts from 89.5% to 96.1% in 12,000 synthetic bookings.",
+  "pitch": "I replayed 12,000 synthetic Packers & Movers bookings: two driver check-ins with an automatic backup search cut stranded moves from 104.8 to 39.0 per 1,000. Clickable booking-status prototype included.",
+  "headlineMetric": "On-time move starts 89.5% → 96.1%: 66 fewer stranded households per 1,000 moves (synthetic)",
   "skills": [
     "SQL",
-    "Python"
+    "Python",
+    "Product thinking",
+    "Customer empathy",
+    "AI prototyping",
+    "Business analysis"
   ],
   "intro": {
-    "problem": "REPLACE: what is broken today, one sentence",
-    "evidence": "REPLACE: the public evidence, one sentence",
-    "solution": "REPLACE: what this prototype does, one sentence",
-    "tryFirst": "REPLACE: the first thing to click or change"
+    "problem": "When a Packers & Movers driver goes quiet on moving day, the customer finds out only after the slot has passed and then chases support.",
+    "evidence": "A Play Store review: a 12 PM move, the driver did not arrive or answer for 3 hours, and 3 chats with support did not fix it.",
+    "solution": "The driver confirms at T-12h and T-2h; a missed check-in starts a backup search and the booking card tells the customer the new time.",
+    "tryFirst": "Tap \"Move clock\" in the customer view, then open the Porter team view and change the check-in rule."
   }
 }

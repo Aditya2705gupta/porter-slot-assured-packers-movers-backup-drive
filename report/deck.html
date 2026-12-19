@@ -2,42 +2,197 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Slot-Assured Packers & Movers: backup driver before the customer is stranded</title>
+  <title>Backup driver before the moving day breaks</title>
   <style>
     /* Product deck: 16:9 landscape slides, one point per slide. check.sh prints it to report/report.pdf. */
     @page { size: 13.333in 7.5in; margin: 0; }
+    :root { --text: #1b2330; --text-2: #5c6575; --line: #dfe2e8; --accent: #1a56f0; --green: #1d7a46; --amber: #9a5b00; --red: #b3261e; --bar: #8a919c; }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 20px/1.4 Helvetica, Arial, sans-serif; color: #1c1e21; }
-    section { width: 13.333in; height: 7.5in; padding: 0.7in 0.8in; page-break-after: always; overflow: hidden;
+    body { margin: 0; font: 20px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--text); }
+    section { width: 13.333in; height: 7.5in; padding: 0.65in 0.8in; page-break-after: always; overflow: hidden;
               display: flex; flex-direction: column; gap: 0.25in; }
     section:last-child { page-break-after: auto; }
     h1 { font-size: 40px; margin: 0; line-height: 1.15; }
-    h2 { font-size: 30px; margin: 0; line-height: 1.2; }   /* the slide's point, as a full sentence */
-    .sub { color: #65676b; font-size: 18px; }
+    h2 { font-size: 30px; margin: 0; line-height: 1.2; }
+    p { margin: 0; }
+    .sub { color: var(--text-2); font-size: 18px; }
     .cols { display: flex; gap: 0.5in; flex: 1; min-height: 0; }
     .cols > * { flex: 1; min-width: 0; }
-    img { max-width: 100%; max-height: 4.6in; object-fit: contain; border: 1px solid #e4e6eb; border-radius: 8px; }
-    blockquote { margin: 0; padding-left: 16px; border-left: 3px solid #0866ff; color: #444; }
-    table { border-collapse: collapse; font-size: 17px; }
-    th, td { border-bottom: 1px solid #e4e6eb; padding: 6px 12px; text-align: left; }
-    footer { margin-top: auto; font-size: 13px; color: #65676b; }
+    img { max-width: 100%; max-height: 4.6in; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; }
+    .shots { display: flex; gap: 0.35in; align-items: flex-start; }
+    .shots figure { margin: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; font-size: 16px; color: var(--text-2); }
+    blockquote { margin: 0 0 18px; padding-left: 16px; border-left: 3px solid var(--line); font-size: 22px; }
+    blockquote cite { display: block; font-style: normal; font-size: 15px; color: var(--text-2); margin-top: 4px; }
+    table { border-collapse: collapse; font-size: 19px; }
+    th, td { border-bottom: 1px solid var(--line); padding: 9px 16px; text-align: left; }
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.pick td { font-weight: 700; }
+    .big { font-size: 64px; font-weight: 700; line-height: 1; }
+    .chain { display: flex; flex-direction: column; gap: 12px; }
+    .chain div { border-left: 3px solid var(--line); padding: 4px 0 4px 14px; }
+    .chain div b { display: block; }
+    .chain div span { font-size: 15px; color: var(--text-2); }
+    .chain div.root { border-color: var(--accent); }
+    .hbar { display: grid; grid-template-columns: 3.4in 1fr 1in; gap: 14px; align-items: center; margin-bottom: 16px; }
+    .hbar .t { height: 28px; background: #eef0f3; }
+    .hbar .f { height: 100%; background: var(--bar); }
+    .hbar .f.hi { background: var(--accent); }
+    .hbar .f.warn { background: var(--amber); }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; }
+    .card .st { border-radius: 8px; padding: 8px 10px; }
+    .ok { background: #e5f4eb; color: var(--green); }
+    .risk { background: #fdf1dc; color: var(--amber); }
+    .bk { border: 2px solid var(--accent); color: var(--accent); }
+    .bad { background: #fbe9e8; color: var(--red); }
+    .plain { background: #f3f5f9; }
+    ul { margin: 0; padding-left: 22px; } li { margin-bottom: 10px; }
+    footer { margin-top: auto; font-size: 13px; color: var(--text-2); }
   </style>
 </head>
 <body>
-  <!-- 10–12 slides. Headline = the point. Few words, one real screen or one chart per slide. -->
   <section>
-    <h1>Slot-Assured Packers & Movers: backup driver before the customer is stranded</h1>
-    <p class="sub">An independent product case study on Porter by Aditya Gupta, NSUT.</p>
-    <footer>Not affiliated with or endorsed by Porter.</footer>
+    <h1>Backup driver before the moving day breaks</h1>
+    <p class="sub">An independent product case study on Porter Packers & Movers by Aditya Gupta, B.Tech, NSUT. December 2026.</p>
+    <p style="max-width:9.5in">Drivers confirm the booking at T-12h and T-2h. A missed check-in starts a backup search and tells the
+      customer the new time, before the slot passes. Sized on 12,000 synthetic bookings, with a clickable prototype.</p>
+    <footer>Not affiliated with or endorsed by Porter. Booking data is synthetic, shaped to public facts; real numbers will differ.</footer>
   </section>
-  <section><h2>REPLACE: the problem, in one sentence</h2></section>
-  <section><h2>REPLACE: who feels it</h2><!-- 2–3 real review quotes from RESEARCH.md, with sources --></section>
-  <section><h2>REPLACE: where it happens in the journey</h2><!-- real screens from report/screens/ --></section>
-  <section><h2>REPLACE: the root cause</h2><!-- the why chain, with evidence --></section>
-  <section><h2>REPLACE: the fix</h2><!-- one feature to add, change or remove; before and after --></section>
-  <section><h2>REPLACE: try the prototype</h2><!-- screenshot + live link --></section>
-  <section><h2>REPLACE: how we know it worked</h2><!-- success metric, guardrail, A/B plan, sizing from the code --></section>
-  <section><h2>REPLACE: risks and trade-offs</h2></section>
-  <section><h2>REPLACE: what I'd do next</h2><!-- and how I used AI, and how I checked it --></section>
+
+  <section>
+    <h2>When the driver goes quiet, the customer is the last to know</h2>
+    <div class="cols">
+      <div>
+        <p class="big">150 min</p>
+        <p class="sub" style="margin-top:10px">average wait for a backup after a no-show, in the synthetic sample (7.2% of 12,000 bookings), because
+          today the search starts only once the customer complains.</p>
+      </div>
+      <div>
+        <p>Packers & Movers is a booked slot. A no-show breaks the whole moving day, not one trip.</p>
+        <p style="margin-top:14px">Porter's Play Store reviews name Packers & Movers no-shows and unresolved support as pain themes.
+          Porter reports 30 lakh+ monthly customers, so a small no-show rate is many households.</p>
+      </div>
+    </div>
+    <footer>Sources: Google Play listing (com.theporter.android.customerapp); EQMint; sql/queries.sql slot_outcomes_today on synthetic data.</footer>
+  </section>
+
+  <section>
+    <h2>Customers describe a packed home, a silent driver and a chat that does not help</h2>
+    <div>
+      <blockquote>"booked your movers and packers service for 12 PM. On the day of moving, the driver called an hour before and asked us
+        to adjust our slot... it has been 3 hours, and the driver is neither arriving nor answering calls. I contacted chat support 3
+        times, but the issue remains unresolved."<cite>Google Play review</cite></blockquote>
+      <blockquote>"hate the customer service!!!! its been 5 days!! that i have raised the complaint and still not resolved"<cite>Google Play review</cite></blockquote>
+    </div>
+    <footer>Verbatim excerpts collected in RESEARCH.md from the Google Play listing. Reviewer names removed.</footer>
+  </section>
+
+  <section>
+    <h2>The app never commits to the slot, and the backup promise is hidden in an FAQ</h2>
+    <div class="shots">
+      <figure><img src="screens/19_slot_picker.png" alt="Slot picker with a note that slots may vary and partners will coordinate">The slot picker: slots "may vary", "partners will coordinate with you"</figure>
+      <figure><img src="screens/10_faq_partner_delayed.png" alt="FAQ answer about a delayed partner">The only promise: "we'll immediately find another Partner", in an FAQ, no time limit</figure>
+      <figure><img src="screens/24_help_support.png" alt="Help and support topics with no booking problem topic">Help & Support: five topics, none for "my partner is late"</figure>
+    </div>
+    <footer>Screens from my phone walk-through, 19 Dec 2026 (research/teardown.md). No personal details shown. I stopped before booking.</footer>
+  </section>
+
+  <section>
+    <h2>The root cause: nothing checks the driver is coming before the slot starts</h2>
+    <div class="chain">
+      <div><b>Customers are stranded for hours on moving day</b><span>Review: "it has been 3 hours... contacted chat support 3 times"</span></div>
+      <div><b>Why? The backup search starts only after the customer complains</b><span>FAQ: "we'll immediately find another Partner", triggered by a delay already happening</span></div>
+      <div><b>Why? Porter learns of the no-show at the same moment as the customer</b><span>Slot picker: "partners will coordinate with you"; the booking shows "partner assigned" only</span></div>
+      <div class="root"><b>Why? There is no point before the slot where the driver has to say "I am coming"</b><span>In the sample, drivers who skip such a check-in fail to turn up 91.4% of the time</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>A missed check-in is a strong warning: half of all no-shows miss both</h2>
+    <p class="sub">No-show rate by check-in pattern (share of all bookings in brackets)</p>
+    <div style="margin-top:14px">
+      <div class="hbar"><span>Confirmed both (78.7%)</span><div class="t"><div class="f" style="width:0.8%"></div></div><b>0.7%</b></div>
+      <div class="hbar"><span>Missed T-12h only (11.9%)</span><div class="t"><div class="f" style="width:7.5%"></div></div><b>6.9%</b></div>
+      <div class="hbar"><span>Missed T-2h only (5.3%)</span><div class="t"><div class="f warn" style="width:43.3%"></div></div><b>39.6%</b></div>
+      <div class="hbar"><span>Missed both (4.1%)</span><div class="t"><div class="f warn" style="width:100%"></div></div><b>91.4%</b></div>
+    </div>
+    <p>"Missed both" is 51.8% of all no-shows. 7.6% of no-shows confirmed both times: check-ins cannot catch those.</p>
+    <footer>Synthetic: the check-in rates are assumptions in generate_dataset.py, so this slide shows the logic of the fix, not a finding about real drivers. Query checkin_signal.</footer>
+  </section>
+
+  <section>
+    <h2>The fix: check-ins, a backup search at a miss, and a booking card that says so</h2>
+    <div class="cols">
+      <div class="card"><b>Today</b>
+        <div class="st plain">Partner assigned. Our partner will coordinate with you.</div>
+        <div class="st plain">10 AM: no change</div>
+        <div class="st bad">12:10 PM: Your partner has not arrived. Chat with support.</div></div>
+      <div class="card"><b>With check-ins</b>
+        <div class="st ok">12 AM: Driver confirmed for 12 PM</div>
+        <div class="st risk">10 AM: Your driver has not confirmed. We have started looking for a backup.</div>
+        <div class="st bk">10:40 AM: Backup driver assigned, arrives by 12:10 PM. [Keep 12:10 PM arrival]</div>
+        <div class="st ok">12:10 PM: Loading started</div></div>
+      <div><b>First version</b>
+        <ul style="margin-top:10px;font-size:18px">
+          <li>Driver confirms at T-12h and T-2h with one tap</li>
+          <li>Missed T-2h: backup search starts; first to arrive does the move</li>
+          <li>Customer sees the status and the new time, without asking</li>
+          <li>Ops alert for every missed check-in</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The prototype lets the customer step through the day and the ops team pick the rule</h2>
+    <img src="screens/prototype.png" alt="Prototype: booking status card in a phone, moving-day clock and the team view switch" style="max-height:5.1in;align-self:flex-start">
+    <footer>app/index.html. Customer view: move the clock, accept the backup, compare with today's app. Team view: rule, check-in time, city, pilot volume.</footer>
+  </section>
+
+  <section>
+    <h2>Check-ins lift on-time starts from 89.5% to 96.1%; the middle rule needs 40% fewer backups</h2>
+    <table>
+      <tr><th>Start a backup search when the driver misses</th><th class="n">On time</th><th class="n">Stranded per 1,000</th><th class="n">Backup trips per 1,000</th><th class="n">Of them unneeded</th></tr>
+      <tr><td>Nothing (today)</td><td class="n">89.5%</td><td class="n">104.8</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>T-2h check-in</td><td class="n">94.1%</td><td class="n">59.3</td><td class="n">93.8</td><td class="n">35.5</td></tr>
+      <tr class="pick"><td>T-2h, or T-12h if high risk (proposed next)</td><td class="n">95.1%</td><td class="n">48.8</td><td class="n">128.2</td><td class="n">65.0</td></tr>
+      <tr><td>T-12h or T-2h</td><td class="n">96.1%</td><td class="n">39.0</td><td class="n">212.8</td><td class="n">146.3</td></tr>
+    </table>
+    <p>For a pilot city with 1,000 moves a month, full check-ins mean 65.8 fewer stranded households, about ₹1.9 lakh of booking value at ₹2,900 a move.</p>
+    <footer>Synthetic: 12,000 bookings, 8 weeks, 4 cities. On time = loading within 30 minutes of the slot. Query policy_compare; analysis.py for the risk rule. High risk: no-show 13.2% vs 3.5% low.</footer>
+  </section>
+
+  <section>
+    <h2>Success is more moves starting on time, without burning supply on backups</h2>
+    <div class="cols">
+      <div><ul>
+        <li><b>Success metric:</b> share of moves where loading starts within 30 minutes of the slot. 89.5% in the sample.</li>
+        <li><b>Guardrails:</b> unneeded backup trips per 1,000 moves within the ops budget; driver acceptance of Packers & Movers jobs does not fall.</li>
+        <li><b>Later read:</b> moving-day chat contacts per booking, rating, 90-day repeat booking.</li>
+      </ul></div>
+      <div><ul>
+        <li><b>A/B test:</b> bookings split 50/50; control is today, variant gets check-ins, backup at a missed T-2h, and the status card.</li>
+        <li><b>Size:</b> 1,425 bookings per arm to detect 89.5% to 92.5% on time (5% significance, 80% power).</li>
+        <li><b>Duration:</b> at least 2 weeks, so both arms cover weekends, when 46% of moves happen.</li>
+        <li><b>Ship if</b> on-time starts rise at least 3 points and the guardrails hold.</li>
+      </ul></div>
+    </div>
+    <footer>analysis.py prints the sample size. Bookings share drivers, so a real test may randomise by driver or city-day.</footer>
+  </section>
+
+  <section>
+    <h2>Risks, and what I would do next</h2>
+    <div class="cols">
+      <div><b>Risks and trade-offs</b><ul style="margin-top:10px">
+        <li>Backups cost supply. Backing up every missed T-12h check-in sends 146.3 unneeded trips per 1,000 moves.</li>
+        <li>Early slots are hardest: for 6 to 9 AM slots, 28 to 33% of backups take too long from a T-2h start, against about 16% later.</li>
+        <li>Drivers may tap "confirm" by habit. Silent no-shows (7.6% here) need the risk score, not check-ins.</li>
+      </ul></div>
+      <div><b>Next</b><ul style="margin-top:10px">
+        <li>Rerun the queries on real slot and check-in data; every rate here is an assumption.</li>
+        <li>Shadow mode for the risk score: log who would get an early backup, without sending one.</li>
+        <li>Same pattern for scheduled trucks and Enterprise pickups: any booked slot can use check-ins.</li>
+      </ul>
+      <p class="sub" style="margin-top:14px">AI use: Claude drafted the generator, SQL and prototype. A test comparing SQL with pandas caught an SQL bug that left cancelled moves out of the on-time share (90.2% instead of 89.5%); I fixed it.</p></div>
+    </div>
+  </section>
 </body>
 </html>
