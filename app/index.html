@@ -187,24 +187,6 @@
       .viewswitch .side { font-size: 14px; }
     }
 
-    /* guided tour: a card that points at the next thing to tap, and moves on when the visitor does it */
-    #g-ring { position: fixed; z-index: 40; pointer-events: none; border: 3px solid var(--accent); border-radius: 12px; box-shadow: 0 0 0 9999px rgba(0,0,0,.28); display: none; }
-    @media (prefers-reduced-motion: no-preference) { #g-ring { animation: gring 1.6s ease-in-out infinite; transition: top .25s, left .25s, width .25s, height .25s; } }
-    @keyframes gring { 0%, 100% { border-color: var(--accent); } 50% { border-color: #ffd23f; } }
-    #guide { position: fixed; z-index: 41; width: min(340px, calc(100vw - 24px)); background: var(--panel); color: var(--text); border: 2px solid var(--accent); border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: none; }
-    #guide::before { content: ""; position: absolute; left: var(--ax, 50%); width: 14px; height: 14px; background: var(--panel); border: 2px solid var(--accent); transform: translateX(-50%) rotate(45deg); }
-    #guide.below::before { top: -9px; border-right: 0; border-bottom: 0; }
-    #guide.above::before { bottom: -9px; border-left: 0; border-top: 0; }
-    #guide.center::before { display: none; }
-    .g-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-2); margin-bottom: 4px; }
-    .g-top b { color: var(--accent-text); }
-    #g-text { margin: 0; font-size: 15px; font-weight: 600; }
-    #g-why { margin: 4px 0 0; font-size: 13px; color: var(--text-2); }
-    .g-dots { display: flex; gap: 4px; margin-top: 10px; }
-    .g-dots i { flex: 1; height: 4px; border-radius: 2px; background: var(--track); }
-    .g-dots i.on { background: var(--accent); }
-    .g-act { display: flex; gap: 8px; margin-top: 10px; }
-    .g-link { background: none; border: 0; padding: 0; color: var(--text-2); text-decoration: underline; cursor: pointer; font: inherit; font-size: 12px; }
   </style>
   <script>
     // Live site only (*.vercel.app): usage goes to PostHog. Locally and in ./check.sh nothing is tracked.
@@ -348,13 +330,6 @@
   </main>
   <footer>Independent prototype by Aditya Gupta. Not affiliated with Porter. The logo and colours belong to Porter and are used only to illustrate the idea; the screens are mock-ups. Synthetic data.</footer>
 
-  <div id="g-ring" aria-hidden="true"></div>
-  <div id="guide" role="dialog" aria-label="Guide" aria-live="polite">
-    <div class="g-top"><b id="g-count"></b><button class="g-link" id="g-skip">Close guide</button></div>
-    <p id="g-text"></p><p id="g-why"></p>
-    <div class="g-act" id="g-act"></div>
-    <div class="g-dots" id="g-dots"></div>
-  </div>
 
   <dialog id="intro" aria-labelledby="intro-title">
     <h2 id="intro-title" style="margin:0 0 4px;font-size:18px">Backup driver before the moving day breaks</h2>
@@ -514,6 +489,7 @@
       recompute();
     });
   </script>
+  <script src="guide.js"></script>
   <script>
     // ---- Guide: one step at a time, it rings the next thing to tap and moves on when the visitor does it. ----
     const policyNow = () => document.querySelector("input[name=policy]:checked")?.id;
@@ -529,57 +505,11 @@
       { el: "label[for=p0]", text: "Tap \"Nothing (today)\"", why: "See how many moves start on time with no check-ins, then try the other rules.", done: () => policyNow() !== "p2" },
       { el: ".verify", text: "Every number links to its SQL and CSV here", why: "That's the whole prototype. Tap \"Guide me\" any time to go again.", finish: true },
     ];
-    let gi = -1;
-    function gPlace() {
-      if (gi < 0) return;
-      const ring = $("g-ring"), box = $("guide"), target = document.querySelector(G[gi].el);
-      if (!target || !target.offsetWidth) { ring.style.display = "none"; box.className = "center"; Object.assign(box.style, { top: "auto", bottom: "16px", left: `${(innerWidth - box.offsetWidth) / 2}px` }); return; }
-      const r = target.getBoundingClientRect(), pad = 6;
-      Object.assign(ring.style, { display: "block", top: `${r.top - pad}px`, left: `${r.left - pad}px`, width: `${r.width + 2 * pad}px`, height: `${r.height + 2 * pad}px` });
-      const w = box.offsetWidth, h = box.offsetHeight;
-      const left = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
-      const below = r.bottom + pad + 14 + h < innerHeight || r.top - pad - 14 - h < 0;
-      box.className = below ? "below" : "above";
-      Object.assign(box.style, { bottom: "auto", left: `${left}px`, top: `${below ? r.bottom + pad + 14 : r.top - pad - 14 - h}px` });
-      box.style.setProperty("--ax", `${Math.min(Math.max(18, r.left + r.width / 2 - left), w - 18)}px`);
-    }
-    function gShow() {
-      const s = G[gi];
-      $("g-count").textContent = `Step ${gi + 1} of ${G.length}` + (s.count ? ` · ${s.count()}` : "");
-      $("g-text").textContent = s.text;
-      $("g-why").textContent = s.why;
-      $("g-act").innerHTML = s.finish ? '<button class="btn btn-accent" id="g-done">Finish</button>' : "";
-      if (s.finish) $("g-done").onclick = gStop;
-      $("g-dots").innerHTML = G.map((_, i) => `<i class="${i <= gi ? "on" : ""}"></i>`).join("");
-      $("guide").style.display = "block";
-      document.querySelector(s.el)?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      gPlace(); setTimeout(gPlace, 350);
-    }
-    function gCheck() {
-      if (gi < 0) return;
-      let moved = false;
-      while (gi < G.length - 1 && G[gi].done && G[gi].done()) { gi++; moved = true; }
-      if (moved) track("step_done", { step: `guide_${gi + 1}` });
-      gShow();
-    }
-    function gStart() {
-      showView("cust"); $("m-new").checked = true; mode = "new"; t = 0; accepted = false; render();
-      $("p2").checked = true; $("p2").dispatchEvent(new Event("change", { bubbles: true }));
-      gi = 0; gShow(); track("feature_used", { feature: "guide_start" });
-    }
-    function gStop() { gi = -1; $("guide").style.display = "none"; $("g-ring").style.display = "none"; }
-    $("g-start").onclick = gStart;
-    $("g-skip").onclick = gStop;
-    // After any tap or change the page re-renders; check the step on the next frame.
-    ["click", "change"].forEach((ev) => document.addEventListener(ev, (e) => { if (!e.target.closest("#guide, #g-start")) requestAnimationFrame(() => requestAnimationFrame(gCheck)); }));
-    addEventListener("scroll", () => requestAnimationFrame(gPlace), { passive: true });
-    addEventListener("resize", () => requestAnimationFrame(gPlace));
-    // First visit: start the guide once the intro card is closed (or right away if it isn't shown).
-    if (!navigator.webdriver && !localStorage.getItem("guideSeen")) {
-      localStorage.setItem("guideSeen", "1");
-      const go = () => setTimeout(gStart, 200);
-      setTimeout(() => (intro.open ? intro.addEventListener("close", go, { once: true }) : go()), 600);
-    }
+    Guide.init({
+      reset: () => { showView("cust"); $("m-new").checked = true; mode = "new"; t = 0; accepted = false; render();
+        $("p2").checked = true; $("p2").dispatchEvent(new Event("change", { bubbles: true })); },
+      steps: G,
+    });
   </script>
 </body>
 </html>
