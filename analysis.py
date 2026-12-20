@@ -10,6 +10,7 @@ import pandas as pd
 ROOT = Path(__file__).parent
 POLICIES = ["Today", "T-2h check-in", "T-12h + T-2h check-ins"]
 ON_TIME_MIN = 30          # loading starts within 30 minutes of the booked slot
+DAY = "2026-11-29"        # the busiest day in the sample, a Sunday: the team view lists its bookings
 PRICE_1BHK = 2900         # 1 BHK move from ~₹2,900 (porter.in, Greater Noida page, via RESEARCH.md)
 
 
@@ -80,6 +81,12 @@ def main() -> None:
         "cities": cities, "weeks": 8, "price": PRICE_1BHK,
         "fields": ["city", "showed", "driver_delay", "ci12", "ci2", "backup_mins", "today_delay", "risk_points"],
         "rows": rows,
+        # the team view's table: one busy day of bookings, with ids; "i" points at the booking's row above
+        "day": DAY,
+        "day_fields": ["i", "booking_id", "slot_hour", "driver_id", "vehicle", "past_on_time_rate", "pickup_km"],
+        "day_rows": [[int(i), int(r.booking_id), int(r.slot_hour), int(r.driver_id), r.vehicle, float(r.past_on_time_rate),
+                      float(r.pickup_km)] for i, r in b.join(drivers.set_index("driver_id")[["vehicle", "past_on_time_rate"]],
+                                                            on="driver_id")[b.move_date == DAY].iterrows()],
     }, separators=(",", ":")))
 
 

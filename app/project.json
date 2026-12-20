@@ -22,6 +22,6 @@
     "problem": "When a Packers & Movers driver goes quiet on moving day, the customer finds out only after the slot has passed and then chases support.",
     "evidence": "A Play Store review: a 12 PM move, the driver did not arrive or answer for 3 hours, and 3 chats with support did not fix it.",
     "solution": "The driver confirms at T-12h and T-2h; a missed check-in starts a backup search and the booking card tells the customer the new time.",
-    "tryFirst": "Close this card and follow the guide: it points at what to tap next, in 10 steps. Tap \"Guide me\" in the header to start it again."
+    "tryFirst": "Close this card and follow the guide: it points at what to tap next, in 11 steps. Tap \"Guide me\" in the header to start it again."
   }
 }

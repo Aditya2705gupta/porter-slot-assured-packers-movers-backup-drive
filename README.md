@@ -112,14 +112,21 @@ that it matches `policy_compare` exactly.
 
 ## Walkthrough
 
-1. Open the prototype. The flowchart at the top shows today's day and the fixed one.
-2. Customer view: tap **Move clock to...** step by step. With check-ins, the card goes from "Driver assigned" to
-   "Driver confirmed for 12 PM", then "Your driver has not confirmed" at 10 AM, then "Backup driver assigned".
-   Tap **Keep 12:10 PM arrival**, then move the clock to the slot: loading starts at 12:10 PM.
+1. Open the prototype. The flowchart at the top shows today's day and the fixed one. "Guide me" walks through
+   the steps below.
+2. Customer view: tap **Move clock to...** step by step; the moving day on the right fills in like a timetable.
+   With check-ins, the card goes from "Driver assigned" to "Driver confirmed for 12 PM", then "Your driver has not
+   confirmed" at 10 AM, then "Backup driver assigned". Tap **Keep 12:10 PM arrival**, then move the clock to the
+   slot: loading starts at 12:10 PM.
 3. Switch to **Today's app** and step through again: the card says "Partner assigned" until the slot has passed,
    then the only option is chat.
-4. Flip the switch to the **Porter team view**. Change the rule, the second check-in time (1, 2 or 3 hours), the
-   city and the pilot city's monthly moves. Every number recomputes from the 12,000 sample bookings.
+4. Flip the switch to the **Porter team view**. In the sidebar, change the rule, the second check-in time (1, 2 or
+   3 hours), the city and the pilot city's monthly moves. Every number recomputes from the 12,000 sample bookings.
+5. "Bookings on Sun 29 Nov" lists all 373 bookings of the busiest day in the sample. Search by booking, driver or
+   city, filter by risk or to bookings where the backup search started, and sort any column. Each row shows when
+   the move started today and under the chosen rule, and whether the rule saved it.
+
+The design notes (references, design system, states) are in [design/DESIGN.md](design/DESIGN.md).
 
 ## Tested with
 
